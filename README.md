@@ -2,7 +2,7 @@
 
 An add-on plugin for the [Product Stock Management System](https://github.com/malaybku/Stock-Management): daily backups of **all plugin data** — every Stock Management table, the shop and e-mail settings and the plugin users — stored **locally and on Google Drive**, with a one-click **restore** and a download/upload workflow to **migrate everything to another site**.
 
-- **Version:** 1.0.0 · **Author:** Malay Karmakar · **Text domain / slug:** `product-stock-management-backup`
+- **Version:** 1.0.1 · **Author:** Malay Karmakar · **Text domain / slug:** `product-stock-management-backup`
 - **Requires:** WordPress 6.5+, PHP 8.1+, the Product Stock Management System plugin 1.1.0+
 
 ## What gets backed up
@@ -28,7 +28,7 @@ Backups store **JSON rows, not raw SQL**, so a backup from one site restores cle
 
 1. Install and activate the Product Stock Management System plugin.
 2. Upload `psm-data-backup.zip` in *Plugins → Add New → Upload Plugin* (or unzip into `wp-content/plugins/`), then **Activate**.
-3. Open **Stock Management → Backup & Restore**.
+3. Open **Stock Management → Backup & Restore**. The page lives at `/wp-admin/admin.php?page=psm-backup`, appears in the plugin's own sidebar (on every Stock Management screen) and in wp-admin under *Stock Management*.
 
 Only WordPress administrators and the **Stock Super Admin** role can open the page or run a backup/restore (capability `psm_manage_backup`), because a backup contains every user's data.
 
@@ -80,6 +80,10 @@ All products, stock history, customers, suppliers, settings and plugin users app
 - If the backup was taken on a newer plugin version than the target site, update the main plugin on the target site first — restoring re-creates the current schema and ignores columns the older version does not have.
 
 ## Changelog
+
+**1.0.1**
+- Fixed: the Backup & Restore screen was invisible from inside the Stock Management UI (the plugin's sidebar only listed its own pages), so the page could only be reached by guessing a URL like `wp-admin/psm-backup`, which 404s. The screen is now rendered inside the plugin's Bootstrap shell with sidebar navigation, and a **Backup & Restore** link is added to the plugin sidebar on every Stock Management screen.
+- The `psm_manage_backup` capability is now granted on `init` (before wp-admin builds its menu), so the menu item is present on the first request after installing or after a role re-registration.
 
 **1.0.0**
 - First release: manual and daily backups, local storage with retention, Google Drive upload with retention, restore with typed confirmation and automatic pre-restore safety backup, site-to-site migration, audit-log integration.

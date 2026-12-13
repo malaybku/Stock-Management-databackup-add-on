@@ -6,9 +6,25 @@ class PSM_BK_Menu {
 
 	public function hooks(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		foreach ( array( 'run', 'save_settings', 'drive_test', 'delete_backup', 'restore', 'download' ) as $action ) {
 			add_action( 'admin_post_psm_bk_' . $action, array( __CLASS__, $action ) );
 		}
+	}
+
+	/**
+	 * The main plugin's screens replace wp-admin with its own sidebar that only
+	 * lists its own pages; append a Backup & Restore link so the module stays
+	 * reachable (and nobody has to guess a URL).
+	 */
+	public function assets(): void {
+		$slug = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( 'psm-backup' === $slug || 0 !== strpos( $slug, 'psm-' ) || ! current_user_can( PSM_BK_CAP ) || ! wp_script_is( 'psm-admin', 'registered' ) ) {
+			return;
+		}
+		$label = __( 'Backup & Restore', 'product-stock-management-backup' );
+		$js    = "document.addEventListener('DOMContentLoaded',function(){var m=document.querySelector('#psm-nav .psm-menu');if(!m||m.querySelector('a[href*=\"psm-backup\"]')){return;}var a=document.createElement('a');a.href=" . wp_json_encode( admin_url( 'admin.php?page=psm-backup' ) ) . ";a.className='nav-link';a.innerHTML='<i class=\"bi bi-cloud-arrow-down\"></i><span>" . esc_js( $label ) . "</span>';m.appendChild(a);});";
+		wp_add_inline_script( 'psm-admin', $js );
 	}
 
 	public function menu(): void {
