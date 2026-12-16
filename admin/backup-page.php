@@ -29,6 +29,9 @@ $notices = array(
 	'restore-confirm' => array( 'danger', __( 'Type RESTORE in the confirmation box to run the restore.', 'product-stock-management-backup' ) ),
 );
 $msg = isset( $_GET['psm_bk_msg'] ) ? sanitize_key( wp_unslash( $_GET['psm_bk_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+// Embed mode: the main plugin's frontend app renders the shell (topbar, sidebar,
+// page title); this file then outputs only the main column.
+$embed = ! empty( $GLOBALS['psm_bk_embed'] );
 
 $shop  = class_exists( 'PSM_Settings' ) ? (string) PSM_Settings::get( 'shop_name' ) : get_bloginfo( 'name' );
 $pages = class_exists( 'PSM_Admin_Menu' ) ? PSM_Admin_Menu::pages() : array();
@@ -56,6 +59,7 @@ $icons = array(
 	<div class="alert alert-<?php echo esc_attr( $notices[ $msg ][0] ); ?> psm-notice psm-noprint"><i class="bi bi-info-circle"></i> <?php echo esc_html( $notices[ $msg ][1] ); ?></div>
 <?php endif; ?>
 
+<?php if ( ! $embed ) : ?>
 <div class="psm-app">
 	<nav class="navbar psm-topbar px-3 psm-noprint"><span class="navbar-brand mb-0 h6 text-white text-truncate"><?php echo esc_html( $shop ); ?></span>
 		<button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#psm-nav" aria-controls="psm-nav" aria-expanded="false" aria-label="<?php echo esc_attr__( 'Toggle menu', 'product-stock-management-backup' ); ?>"><i class="bi bi-list fs-5"></i></button></nav>
@@ -76,7 +80,7 @@ $icons = array(
 			<h1 class="h4 mb-0 fw-semibold"><?php esc_html_e( 'Backup & Restore', 'product-stock-management-backup' ); ?></h1>
 			<span class="text-muted small"><i class="bi bi-person-circle"></i> <?php echo esc_html( class_exists( 'PSM_Helpers' ) ? PSM_Helpers::user_label( get_current_user_id() ) : '' ); ?></span>
 		</div>
-
+<?php endif; ?>
 		<p class="text-muted">
 			<?php esc_html_e( 'Backs up every Stock Management table, the shop and e-mail settings and the plugin users. Use a backup to roll this site back, or download it and restore it on another site to migrate everything.', 'product-stock-management-backup' ); ?>
 		</p>
@@ -253,6 +257,8 @@ $icons = array(
 				</ol>
 			</div>
 		</div>
+<?php if ( ! $embed ) : ?>
 	</main>
 </div>
 </div>
+<?php endif; ?>
