@@ -81,6 +81,9 @@ All products, stock history, customers, suppliers, settings and plugin users app
 
 ## Changelog
 
+**1.0.4**
+- Fixed: opening a URL such as `wp-admin/psm-backup` (with or without `admin.php?page=`) showed the theme's 404 page — "This page doesn't seem to exist." / "The requested page does not exist." — both on the front end and when pasted after the site address. The screen only exists at `wp-admin/admin.php?page=psm-backup`; the add-on now catches every `psm-backup` pretty URL and redirects it to the real screen (logged-out visitors go to the login form first). The correct URL was never broken, but it is now impossible to land on a 404 when using the short form.
+
 **1.0.3**
 - Fixed: on the main plugin's front-end app the *Backup & Restore* menu item showed "This page is not available." — the app now renders the add-on's own screen inside its shell (topbar and sidebar come from the app; the screen provides Backup now, the backup list with download/delete, the RESTORE form and all settings). Requires the main plugin 1.2.0+.
 

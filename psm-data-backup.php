@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Product Stock Management - Data Backup
  * Description:       Add-on for the Product Stock Management System: daily backups of all plugin data (tables, settings, users) stored locally and on Google Drive, with one-click restore and site-to-site migration.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Malay Karmakar
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PSM_BK_VERSION', '1.0.2' );
+define( 'PSM_BK_VERSION', '1.0.4' );
 define( 'PSM_BK_FILE', __FILE__ );
 define( 'PSM_BK_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PSM_BK_CAP', 'psm_manage_backup' );
@@ -38,12 +38,37 @@ final class PSM_BK_Plugin {
 
 		if ( is_admin() ) {
 			( new PSM_BK_Menu() )->hooks();
+		} else {
+			add_action( 'template_redirect', array( __CLASS__, 'redirect_pretty_url' ), 1 );
 		}
 		PSM_BK_Cron::hooks();
 		add_filter( 'psm_frontend_pages', array( __CLASS__, 'frontend_page' ) );
 		// Priority 1: the capability must exist before wp-admin builds its menu,
 		// which happens later in the same request than admin_init.
 		add_action( 'init', array( __CLASS__, 'ensure_caps' ), 1 );
+	}
+
+	/**
+	 * The backup screen only lives at wp-admin/admin.php?page=psm-backup. Visits
+	 * to a pretty URL such as /stock/wp-admin/psm-backup never reach wp-admin:
+	 * WordPress parses them as a normal front-end request and shows the theme's
+	 * 404 page. Catch those and send the visitor to the real screen.
+	 */
+	public static function redirect_pretty_url(): void {
+		$path = (string) parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH );
+		if ( ! preg_match( '#/(?:wp-admin/)?psm-backup/?$#i', $path ) ) {
+			return;
+		}
+		$target = admin_url( 'admin.php?page=psm-backup' );
+		if ( ! is_user_logged_in() ) {
+			wp_safe_redirect( wp_login_url( $target ) );
+			exit;
+		}
+		if ( ! current_user_can( PSM_BK_CAP ) ) {
+			return;
+		}
+		wp_safe_redirect( $target );
+		exit;
 	}
 
 	/** Shows Backup & Restore in the main plugin's frontend app menu. */
