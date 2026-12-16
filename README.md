@@ -81,6 +81,9 @@ All products, stock history, customers, suppliers, settings and plugin users app
 
 ## Changelog
 
+**1.0.7**
+- Fixed: in the main plugin's front-end app, saving settings (and every other action: run backup, Drive test, delete, restore) redirected to the wp-admin backend. The redirect URL is now built so the app's URL rewriter recognizes it: front-end actions return to the app page (`?psm_page=psm-backup&psm_bk_msg=…`) with the message shown under the button, while wp-admin actions still return to wp-admin as before.
+
 **1.0.6**
 - Fixed: feedback messages ("Settings saved.", "Backup created.", Drive and restore results) appeared in a detached box at the very top of the screen. Each message now appears directly under the button that triggered it — "Settings saved." under *Save settings*, Drive results under *Test Google Drive connection*, backup results under *Backup now*, delete results under the backups table and restore results under *Restore from backup*. Works in wp-admin and inside the main plugin's front-end app.
 

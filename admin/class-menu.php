@@ -52,7 +52,7 @@ class PSM_BK_Menu {
 	}
 
 	private static function back( string $msg ): void {
-		wp_safe_redirect( add_query_arg( array( 'page' => 'psm-backup', 'psm_bk_msg' => $msg ), admin_url( 'admin.php' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'psm_bk_msg' => $msg ), admin_url( 'admin.php?page=psm-backup' ) ) );
 		exit;
 	}
 
