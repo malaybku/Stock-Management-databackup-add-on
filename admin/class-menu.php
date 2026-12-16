@@ -5,7 +5,13 @@ defined( 'ABSPATH' ) || exit;
 class PSM_BK_Menu {
 
 	public function hooks(): void {
-		add_action( 'admin_menu', array( $this, 'menu' ) );
+		// Priority 20: the main plugin registers the parent menu (psm-dashboard)
+		// at priority 10. Registering before it exists makes WordPress compute
+		// this page's hook as admin_page_psm-backup instead of
+		// stock-management_page_psm-backup: the menu item then renders with a
+		// broken URL (wp-admin/psm-backup) and the page 404s. This happens when
+		// the add-on is activated before the main plugin.
+		add_action( 'admin_menu', array( $this, 'menu' ), 20 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		foreach ( array( 'run', 'save_settings', 'drive_test', 'delete_backup', 'restore', 'download' ) as $action ) {
 			add_action( 'admin_post_psm_bk_' . $action, array( __CLASS__, $action ) );

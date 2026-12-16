@@ -81,6 +81,9 @@ All products, stock history, customers, suppliers, settings and plugin users app
 
 ## Changelog
 
+**1.0.5**
+- Fixed: when the add-on was activated before the main plugin (so its menu registration ran first), WordPress computed the page hook before the parent menu existed. The *Backup & Restore* menu item then linked to a broken URL (`wp-admin/psm-backup` — visible on hover) and opening `admin.php?page=psm-backup` showed "The requested page does not exist." The screen is now registered after the main plugin's menu (priority 20), so the URL is correct and the page loads in every activation order.
+
 **1.0.4**
 - Fixed: opening a URL such as `wp-admin/psm-backup` (with or without `admin.php?page=`) showed the theme's 404 page — "This page doesn't seem to exist." / "The requested page does not exist." — both on the front end and when pasted after the site address. The screen only exists at `wp-admin/admin.php?page=psm-backup`; the add-on now catches every `psm-backup` pretty URL and redirects it to the real screen (logged-out visitors go to the login form first). The correct URL was never broken, but it is now impossible to land on a 404 when using the short form.
 
