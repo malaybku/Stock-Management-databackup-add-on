@@ -81,6 +81,9 @@ All products, stock history, customers, suppliers, settings and plugin users app
 
 ## Changelog
 
+**1.0.6**
+- Fixed: feedback messages ("Settings saved.", "Backup created.", Drive and restore results) appeared in a detached box at the very top of the screen. Each message now appears directly under the button that triggered it — "Settings saved." under *Save settings*, Drive results under *Test Google Drive connection*, backup results under *Backup now*, delete results under the backups table and restore results under *Restore from backup*. Works in wp-admin and inside the main plugin's front-end app.
+
 **1.0.5**
 - Fixed: when the add-on was activated before the main plugin (so its menu registration ran first), WordPress computed the page hook before the parent menu existed. The *Backup & Restore* menu item then linked to a broken URL (`wp-admin/psm-backup` — visible on hover) and opening `admin.php?page=psm-backup` showed "The requested page does not exist." The screen is now registered after the main plugin's menu (priority 20), so the URL is correct and the page loads in every activation order.
 

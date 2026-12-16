@@ -29,6 +29,18 @@ $notices = array(
 	'restore-confirm' => array( 'danger', __( 'Type RESTORE in the confirmation box to run the restore.', 'product-stock-management-backup' ) ),
 );
 $msg = isset( $_GET['psm_bk_msg'] ) ? sanitize_key( wp_unslash( $_GET['psm_bk_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+/** Prints one feedback message in place, next to the control that triggered it. */
+$psm_bk_notice = static function ( array $keys ) use ( $msg, $notices ): void {
+	if ( '' === $msg || ! in_array( $msg, $keys, true ) || ! isset( $notices[ $msg ] ) ) {
+		return;
+	}
+	printf(
+		'<div class="alert alert-%1$s psm-notice psm-noprint mt-2"><i class="bi bi-info-circle"></i> %2$s</div>',
+		esc_attr( $notices[ $msg ][0] ),
+		esc_html( $notices[ $msg ][1] )
+	);
+};
 // Embed mode: the main plugin's frontend app renders the shell (topbar, sidebar,
 // page title); this file then outputs only the main column.
 $embed = ! empty( $GLOBALS['psm_bk_embed'] );
@@ -55,10 +67,6 @@ $icons = array(
 	'psm-backup'         => 'bi-cloud-arrow-down',
 );
 ?>
-<?php if ( $msg && isset( $notices[ $msg ] ) ) : ?>
-	<div class="alert alert-<?php echo esc_attr( $notices[ $msg ][0] ); ?> psm-notice psm-noprint"><i class="bi bi-info-circle"></i> <?php echo esc_html( $notices[ $msg ][1] ); ?></div>
-<?php endif; ?>
-
 <?php if ( ! $embed ) : ?>
 <div class="psm-app">
 	<nav class="navbar psm-topbar px-3 psm-noprint"><span class="navbar-brand mb-0 h6 text-white text-truncate"><?php echo esc_html( $shop ); ?></span>
@@ -127,6 +135,7 @@ $icons = array(
 					<input type="hidden" name="nonce" value="<?php echo esc_attr( $nonce ); ?>">
 					<button type="submit" class="btn btn-primary"><i class="bi bi-cloud-arrow-down"></i> <?php esc_html_e( 'Backup now', 'product-stock-management-backup' ); ?></button>
 				</form>
+				<?php $psm_bk_notice( array( 'created', 'create-failed' ) ); ?>
 
 				<div class="table-responsive">
 					<table class="table table-sm table-striped align-middle mb-0">
@@ -165,6 +174,7 @@ $icons = array(
 						</tbody>
 					</table>
 				</div>
+				<?php $psm_bk_notice( array( 'deleted', 'delete-failed' ) ); ?>
 
 				<h2 class="h6 mt-4"><?php esc_html_e( 'Restore', 'product-stock-management-backup' ); ?></h2>
 				<p class="text-danger">
@@ -180,6 +190,7 @@ $icons = array(
 						<input type="text" name="confirm" class="form-control" style="max-width:180px" required autocomplete="off">
 					</div>
 					<button type="submit" class="btn btn-danger"><i class="bi bi-arrow-counterclockwise"></i> <?php esc_html_e( 'Restore from backup', 'product-stock-management-backup' ); ?></button>
+					<?php $psm_bk_notice( array( 'restored', 'restore-failed', 'restore-confirm' ) ); ?>
 				</div></form>
 			</div>
 
@@ -235,6 +246,7 @@ $icons = array(
 					</div>
 
 					<button type="submit" class="btn btn-primary"><?php esc_html_e( 'Save settings', 'product-stock-management-backup' ); ?></button>
+					<?php $psm_bk_notice( array( 'settings-saved' ) ); ?>
 				</div></form>
 
 				<form method="post" action="<?php echo esc_url( $action_url ); ?>" class="mt-2">
@@ -248,6 +260,7 @@ $icons = array(
 					<input type="hidden" name="drive_keep" value="<?php echo esc_attr( $settings['drive_keep'] ); ?>">
 					<button type="submit" class="btn btn-outline-secondary"><i class="bi bi-plug"></i> <?php esc_html_e( 'Test Google Drive connection', 'product-stock-management-backup' ); ?></button>
 				</form>
+				<?php $psm_bk_notice( array( 'drive-ok', 'drive-failed' ) ); ?>
 
 				<h2 class="h6 mt-4"><?php esc_html_e( 'How to migrate to another site', 'product-stock-management-backup' ); ?></h2>
 				<ol class="ps-3">

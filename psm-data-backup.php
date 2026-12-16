@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Product Stock Management - Data Backup
  * Description:       Add-on for the Product Stock Management System: daily backups of all plugin data (tables, settings, users) stored locally and on Google Drive, with one-click restore and site-to-site migration.
- * Version:           1.0.5
+ * Version:           1.0.6
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Malay Karmakar
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PSM_BK_VERSION', '1.0.5' );
+define( 'PSM_BK_VERSION', '1.0.6' );
 define( 'PSM_BK_FILE', __FILE__ );
 define( 'PSM_BK_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PSM_BK_CAP', 'psm_manage_backup' );
