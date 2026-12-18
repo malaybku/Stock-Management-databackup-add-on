@@ -2,7 +2,7 @@
 
 An add-on plugin for the [Product Stock Management System](https://github.com/malaybku/Stock-Management): daily backups of **all plugin data** — every Stock Management table, the shop and e-mail settings and the plugin users — stored **locally and on Google Drive**, with a one-click **restore** and a download/upload workflow to **migrate everything to another site**.
 
-- **Version:** 1.0.3 · **Author:** Malay Karmakar · **Text domain / slug:** `product-stock-management-backup`
+- **Version:** 1.0.7 · **Author:** Malay Karmakar · **Text domain / slug:** `product-stock-management-backup`
 - **Requires:** WordPress 6.5+, PHP 8.1+, the Product Stock Management System plugin 1.1.0+
 
 ## What gets backed up
